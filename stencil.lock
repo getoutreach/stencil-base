@@ -1,8 +1,8 @@
-version: v1.47.0
+version: v1.47.1-rc.3
 modules:
     - name: github.com/getoutreach/devbase
       url: https://github.com/getoutreach/devbase
-      version: v2.41.0-rc.14
+      version: v2.41.0-rc.15
     - name: github.com/getoutreach/stencil-base
       url: file://./
       version: local
@@ -11,7 +11,7 @@ modules:
       version: v1.21.0-rc.3
     - name: github.com/getoutreach/stencil-discovery
       url: https://github.com/getoutreach/stencil-discovery
-      version: v1.9.1
+      version: v1.9.2-rc.1
     - name: github.com/getoutreach/stencil-golang
       url: https://github.com/getoutreach/stencil-golang
       version: v1.37.0-rc.6
@@ -20,7 +20,7 @@ modules:
       version: v0.35.0-rc.8
     - name: github.com/getoutreach/stencil-pipeline
       url: https://github.com/getoutreach/stencil-pipeline
-      version: v1.2.9
+      version: v1.2.10-rc.1
     - name: github.com/getoutreach/stencil-template-base
       url: https://github.com/getoutreach/stencil-template-base
       version: v0.6.0-rc.1
