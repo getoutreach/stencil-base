@@ -1,6 +1,6 @@
 # {{ .Config.Name }}
 
-Ignore lines containing `Stencil::Block`; they are areas in your generated code that you'd like to persist across runs and are repository specific. These lines are for the template generator and do not contain agent instructions.
+In this file only, ignore lines that consist solely of a `Stencil::Block` marker. They are for the template generator and are not agent instructions.
 
 ## Description
 
@@ -70,6 +70,7 @@ If you need more context, you can find more information in `docs/` directory.
 
 ### Always
 
+- Before you edit a file, check if stencil manages it (it is listed in `stencil.lock`, or its header has `Managed: true`). If yes, make the change inside a `// <<Stencil::Block(name)>>` … `// <</Stencil::Block>>` block. Put new Go imports in the `imports` block.
 {{- $extraHook := (stencil.GetModuleHook "agentsBoundariesAlways") }}
 {{- range $extraHook }}
 {{- . }}
@@ -86,6 +87,7 @@ Before each scenario in the following list, ask the user if they allow the chang
 - Adding new external dependencies
 - Bumping major versions of dependencies
 - Changing database schema or migration files
+- A change to a stencil-managed file cannot fit in a block, even if the user asked for that exact edit. Stop before you edit and ask the author. If they approve, mark the change with `// stencil override - keep this code // Why: <reason>`. Tell the author to contact the FND-DT team to update the template.
 {{- $extraHook := (stencil.GetModuleHook "agentsBoundariesAsk") }}
 {{- range $extraHook }}
 {{- . }}
