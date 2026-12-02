@@ -70,6 +70,7 @@ If you need more context, you can find more information in `docs/` directory.
 
 ### Always
 
+- In stencil-managed files, edit only inside `// <<Stencil::Block(name)>>` … `// <<Stencil::Block(name)>>` sections
 {{- $extraHook := (stencil.GetModuleHook "agentsBoundariesAlways") }}
 {{- range $extraHook }}
 {{- . }}
@@ -86,6 +87,7 @@ Before each scenario in the following list, ask the user if they allow the chang
 - Adding new external dependencies
 - Bumping major versions of dependencies
 - Changing database schema or migration files
+- In Stencil-managed files: if a change cannot fit a block, stop and ask the author, and if they approve, mark it `// stencil override - keep this code // Why: <reason>. Always suggest author to contact FND-DT team to update template.
 {{- $extraHook := (stencil.GetModuleHook "agentsBoundariesAsk") }}
 {{- range $extraHook }}
 {{- . }}
