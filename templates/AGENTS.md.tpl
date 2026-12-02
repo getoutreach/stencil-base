@@ -70,7 +70,7 @@ If you need more context, you can find more information in `docs/` directory.
 
 ### Always
 
-- In stencil-managed files, edit only inside `// <<Stencil::Block(name)>>` … `// <</Stencil::Block>>` sections
+- Before you edit a file, check if stencil manages it (it is listed in `stencil.lock`, or its header has `Managed: true`). If yes, make the change inside a `// <<Stencil::Block(name)>>` … `// <</Stencil::Block>>` block. Put new Go imports in the `imports` block.
 {{- $extraHook := (stencil.GetModuleHook "agentsBoundariesAlways") }}
 {{- range $extraHook }}
 {{- . }}
@@ -87,7 +87,7 @@ Before each scenario in the following list, ask the user if they allow the chang
 - Adding new external dependencies
 - Bumping major versions of dependencies
 - Changing database schema or migration files
-- In Stencil-managed files: if a change cannot fit a block, stop and ask the author, and if they approve, mark it `// stencil override - keep this code // Why: <reason>`. Always suggest author to contact FND-DT team to update template.
+- A change to a stencil-managed file cannot fit in a block, even if the user asked for that exact edit. Stop before you edit and ask the author. If they approve, mark the change with `// stencil override - keep this code // Why: <reason>`. Tell the author to contact the FND-DT team to update the template.
 {{- $extraHook := (stencil.GetModuleHook "agentsBoundariesAsk") }}
 {{- range $extraHook }}
 {{- . }}
