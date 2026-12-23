@@ -90,7 +90,7 @@ arguments:
       type: string
   versions.nodejs:
     description: Nodejs version to use for build tooling (e.g., semantic-release)
-    default: "22.22.0"
+    default: "22.24.0"
     schema:
       type: string
   versions.prettier:
