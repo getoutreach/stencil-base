@@ -42,7 +42,7 @@ info:
     tier: tier_2
     framework: stencil
     language: Golang
-    stencil_version: v1.47.1-rc.3
+    stencil_version: v1.47.1
     golang_version: 1.27.4
     cli: false
     service: false
