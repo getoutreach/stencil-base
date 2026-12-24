@@ -97,5 +97,6 @@ arguments:
     schema:
       type: string
     description: Version of Prettier to use for formatting various file types. Note that minor versions may change behavior (patch versions may also change behavior, but usually only either unintentionally or to fix regressions). Valid values include full versions, major versions (3), or minor versions (3.7).
+    deprecated: devbase has migrated from using prettier to oxfmt
     default: "2"
 ## <</Stencil::Block>>
