@@ -2,7 +2,7 @@ version: v1.47.1
 modules:
     - name: github.com/getoutreach/devbase
       url: https://github.com/getoutreach/devbase
-      version: v2.42.0-rc.3
+      version: malept/feat/oxfmt-formatter
     - name: github.com/getoutreach/stencil-base
       url: file://./
       version: local
